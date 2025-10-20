@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist);
+  --font-mono: ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Magenta colors */
+  --color-magenta-50: #fdf4ff;
+  --color-magenta-100: #fae8ff;
+  --color-magenta-200: #f5d0fe;
+  --color-magenta-300: #f0abfc;
+  --color-magenta-400: #e879f9;
+  --color-magenta-500: #d946ef;
+  --color-magenta-600: #c026d3;
+  --color-magenta-700: #a21caf;
+  --color-magenta-800: #86198f;
+  --color-magenta-900: #701a75;
+  --color-magenta-950: #4a044e;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background: #000000;
+    overflow-y: scroll;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    min-height: 100vh;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Previne o Radix de adicionar padding/overflow quando abre modal */
+  body[style] {
+    padding-right: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  /* Custom Scrollbar - Dark Mode */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 6px;
+    border: 2px solid #000000;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+
+  /* Custom Scrollbar - White Mode */
+  html.white-mode ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+
+  html.white-mode ::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border: 2px solid #ffffff;
+  }
+
+  html.white-mode ::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
+  }
+
+  /* Firefox Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #27272a #000000;
+  }
+
+  html.white-mode * {
+    scrollbar-color: #d4d4d4 #ffffff;
+  }
+
+  /* Only add transitions after page load */
+  body.loaded * {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  /* Prevent transitions on animations that already have them */
+  .animate-fade-in,
+  .animate-float,
+  .animate-title-pulse,
+  .animate-sound-wave,
+  nav,
+  nav *,
+  [style*="animation"] {
+    transition: none !important;
+  }
+
+  /* Re-enable specific hover transitions for navbar */
+  body.loaded nav a,
+  body.loaded nav button {
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease !important;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes soundWave {
+  0%, 100% {
+    height: 40%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-title-pulse {
+  animation: titlePulse 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-sound-wave {
+  animation: soundWave 1s ease-in-out infinite;
+}
+
+.animate-sound-wave:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.animate-sound-wave:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.animate-sound-wave:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.animate-sound-wave:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.animate-sound-wave:nth-child(5) {
+  animation-delay: 0s;
+}
+
+/* White Mode - Complete Theme */
+html.white-mode {
+  background: #ffffff !important;
+}
+
+html.white-mode body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Ensure no white flash on load */
+html:not(.white-mode) {
+  background: #000000 !important;
+}
+
+html:not(.white-mode) body {
+  background: #000000 !important;
+}
+
+/* Backgrounds */
+html.white-mode .bg-black {
+  background: #ffffff !important;
+}
+
+html.white-mode .bg-black\/90 {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+html.white-mode .bg-zinc-950 {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+}
+
+html.white-mode .bg-zinc-900,
+html.white-mode .bg-zinc-900\/50 {
+  background: #f5f5f5 !important;
+}
+
+html.white-mode .bg-zinc-800,
+html.white-mode .bg-zinc-800\/30,
+html.white-mode .bg-zinc-800\/20 {
+  background: #e5e5e5 !important;
+}
+
+html.white-mode .bg-zinc-700,
+html.white-mode .bg-zinc-700\/50,
+html.white-mode .bg-zinc-700\/30 {
+  background: #d4d4d4 !important;
+}
+
+/* Text Colors */
+html.white-mode .text-white {
+  color: #000000 !important;
+}
+
+html.white-mode .text-zinc-400 {
+  color: #525252 !important;
+}
+
+html.white-mode .text-zinc-500 {
+  color: #737373 !important;
+}
+
+html.white-mode .text-zinc-600 {
+  color: #525252 !important;
+}
+
+/* Borders */
+html.white-mode .border-zinc-800,
+html.white-mode .border-zinc-800\/50 {
+  border-color: #e5e5e5 !important;
+}
+
+/* Hover States */
+html.white-mode .hover\:text-white:hover {
+  color: #000000 !important;
+}
+
+html.white-mode .hover\:text-zinc-300:hover {
+  color: #262626 !important;
+}
+
+html.white-mode .hover\:bg-zinc-800:hover {
+  background: #d4d4d4 !important;
+}
+
+html.white-mode .hover\:bg-zinc-700:hover {
+  background: #c4c4c4 !important;
+}
+
+/* Navbar Specific */
+html.white-mode nav .bg-black\/40 {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+html.white-mode nav .backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+html.white-mode nav .border-zinc-800\/50 {
+  border-color: rgba(229, 229, 229, 0.5) !important;
+}
+
+html.white-mode nav .bg-zinc-700\/50 {
+  background: rgba(212, 212, 212, 0.5) !important;
+}
+
+/* Cards - Keep magenta accents */
+html.white-mode .hover\:border-\[\#ee2f57\]:hover,
+html.white-mode .hover\:border-\[\#ee2f57\]\/50:hover {
+  border-color: #ee2f57 !important;
+}
+
+html.white-mode .text-\[\#ee2f57\] {
+  color: #ee2f57 !important;
+}
+
+/* Keep magenta buttons with white text */
+html.white-mode .bg-\[\#ee2f57\] {
+  background: #ee2f57 !important;
+  color: #ffffff !important;
+}
+
+html.white-mode .hover\:bg-\[\#d12749\]:hover {
+  background: #d12749 !important;
+  color: #ffffff !important;
+}
+
+html.white-mode .bg-\[\#ee2f57\] .text-white,
+html.white-mode .bg-\[\#ee2f57\] a {
+  color: #ffffff !important;
+}
+
+/* Skeleton in white mode */
+html.white-mode .opacity-20 {
+  opacity: 0.15 !important;
+}
+
+/* Template/Page backgrounds */
+html.white-mode .min-h-screen {
+  background: #ffffff !important;
+}
+
+/* Card shadows in white mode */
+html.white-mode .hover\:shadow-lg:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Better shadow for cards */
+html.white-mode .shadow-sm {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Animate pulse in white mode */
+html.white-mode .animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-white {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Modal close button in white mode */
+html.white-mode [data-slot="dialog-close"] {
+  color: #525252 !important;
+}
+
+html.white-mode [data-slot="dialog-close"]:hover {
+  color: #000000 !important;
+}
